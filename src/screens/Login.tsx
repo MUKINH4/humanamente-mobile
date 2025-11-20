@@ -1,4 +1,3 @@
-import { Alert } from "react-native";
 import AuthForm from "../components/AuthForm";
 import { useAuth } from "../hooks/useAuth";
 import type { Login } from "../types/Auth";
@@ -15,7 +14,7 @@ const LoginScreen = () => {
         }
     };
     return (
-        <AuthForm mode="login" onSubmit={handleLogin}/>
+        <AuthForm mode="login" onSubmit={handleLogin} />
     );
 };
 

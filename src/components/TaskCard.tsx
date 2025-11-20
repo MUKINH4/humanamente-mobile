@@ -10,9 +10,9 @@ const TaskCard = ({ task }: TaskCardProps) => {
 
     const getClassificationColor = (classification: string) => {
         const upperClass = classification.toUpperCase();
-        if (upperClass.includes('CRÍTICO') || upperClass.includes('CRITICAL')) return '#F44336';
-        if (upperClass.includes('ALTO') || upperClass.includes('HIGH')) return '#FF9800';
-        if (upperClass.includes('MÉDIO') || upperClass.includes('MEDIUM')) return '#FFC107';
+        if (upperClass.includes('AUTOMATED') || upperClass.includes('AUTOMATIZÁVEL')) return '#F44336';
+        if (upperClass.includes('HYBRID') || upperClass.includes('HÍBRIDO')) return '#FF9800';
+        if (upperClass.includes('HUMAN') || upperClass.includes('HUMANO')) return '#4CAF50';
         return '#4CAF50';
     };
 
@@ -20,7 +20,7 @@ const TaskCard = ({ task }: TaskCardProps) => {
         switch (classification.toUpperCase()) {
             case 'HUMAN': return 'HUMANO';
             case 'HYBRID': return 'HÍBRIDO';
-            case 'AUTOMATED': return 'AUTOMATIZAVEL';
+            case 'AUTOMATED': return 'AUTOMATIZÁVEL';
             default: return classification;
         }
     }

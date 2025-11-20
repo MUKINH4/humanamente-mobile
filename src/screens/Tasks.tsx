@@ -15,7 +15,9 @@ const TaskScreen = () => {
 
     const fetchData = async () => {
         try {
-            await getAnalysisById(analysisId).then(data => setData(data.tasks));
+            const response = await getAnalysisById(analysisId);
+            console.log('Response', response);
+            setData(response.tasks);
         } catch(e) {
             console.error('Erro ao buscar tasks:', e);
         }
@@ -23,6 +25,7 @@ const TaskScreen = () => {
 
     useEffect(() => {
         fetchData();
+        console.log(data);
     }, []);
     
     return (

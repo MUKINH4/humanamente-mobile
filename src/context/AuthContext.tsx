@@ -1,9 +1,8 @@
-import { createContext, PropsWithChildren, useState, useEffect, useContext } from "react";
-import { Login, Register } from "../types/Auth";
+import { createContext, PropsWithChildren, useEffect, useState } from "react";
+import { Alert } from "react-native";
 import * as authService from "../services/auth";
 import { decodeToken, getToken, removeToken } from "../services/storage";
-import { Alert } from "react-native";
-import { User } from "../types/User";
+import { Login, Register } from "../types/Auth";
 
 type AuthContextProps = {
     login: (user: Login) => Promise<void>;
@@ -38,6 +37,7 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
     const login = async (user: Login) => {
         try {
             const response = await authService.login(user);
+            console.log(response);
             if (!response.ok) {
                 Alert.alert('Erro de Login', 'Credenciais inválidas. Por favor, tente novamente.');
                 return;
@@ -54,13 +54,18 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
     const checkTokenExpired = () => {
         const interval = setInterval(async () => {
             try {
+                if (!isAuthenticated) {
+                    return;
+                }
                 const decoded = await decodeToken();
+                console.log('Decoded token:', decoded);
                 if (decoded.exp) {
                     const currentTime = Math.floor(Date.now() / 1000);
                     if (decoded.exp < currentTime) {
                         clearInterval(interval);
                         await logout();
                         Alert.alert('Sessão Expirada', 'Sua sessão expirou. Por favor, faça login novamente.');
+                        setIsAuthenticated(false);
                     }
                 }
             } catch (error) {

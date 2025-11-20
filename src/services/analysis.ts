@@ -1,7 +1,7 @@
 import { Analysis, NewAnalysis } from "../types/Analysis"
 import { decodeToken, getToken } from "./storage";
 
-const BASE_URL = 'http://192.168.5.12:8080'
+const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL || "http://192.168.5.23:8080";
 
 const newAnalysis = async (analysis: NewAnalysis) => {
     const token = await getToken();

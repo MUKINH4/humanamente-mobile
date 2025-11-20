@@ -25,6 +25,7 @@ const ProfileScreen = () => {
         try {
             let response = await getUser();
             response.role = roleLabel(response.role);
+            console.log(response);
             setUser(response);
         } catch (e: any) {
             Alert.alert('Erro ao buscar dados do usuário:', e.message);
